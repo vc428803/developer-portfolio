@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="profile-sigil" viewBox="-300 -300 600 600" width="600" height="600" fill="none">
+  <title>星軌與符文魔法陣</title>
+  <style>
+    /* The viewBox is centered on the origin shared by every orbit. */
+    #profile-sigil g { transform-origin: 0 0; }
+    #profile-sigil .runes { animation: sigil-turn 92s linear infinite; }
+    #profile-sigil .seal { animation: sigil-turn 56s linear infinite reverse; }
+    #profile-sigil .orbit { animation: sigil-turn 14s linear infinite; }
+    #profile-sigil .ember { animation: sigil-turn 21s linear infinite reverse; }
+    #profile-sigil .shimmer { animation: sigil-breathe 3.6s ease-in-out infinite alternate; }
+    #profile-sigil .echo { animation-delay: -2.5s; }
+    #profile-sigil g[class] { animation-play-state: var(--sigil-playback, running); }
+    @media (prefers-reduced-motion: reduce) {
+      #profile-sigil g[class] { animation-play-state: var(--sigil-playback, paused); }
+    }
+    @keyframes sigil-turn { to { transform: rotate(360deg); } }
+    @keyframes sigil-breathe { from { opacity: .38; } to { opacity: 1; } }
+  </style>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#bf8b51"/>
+      <stop offset=".28" stop-color="#ffe9ad"/>
+      <stop offset=".53" stop-color="#ab8056"/>
+      <stop offset=".78" stop-color="#f2ce8a"/>
+      <stop offset="1" stop-color="#aa7652"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop offset=".46" stop-color="#61e2e2" stop-opacity="0"/>
+      <stop offset=".51" stop-color="#64dfdd" stop-opacity=".19"/>
+      <stop offset=".69" stop-color="#5c88d5" stop-opacity=".08"/>
+      <stop offset=".82" stop-color="#d9a264" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#d9a264" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fafff4"/>
+      <stop offset=".17" stop-color="#99fff0" stop-opacity=".85"/>
+      <stop offset=".48" stop-color="#3fe3cf" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#32c3da" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#fffced"/>
+      <stop offset=".23" stop-color="#ffe5a6" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#f4aa4d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tail">
+      <stop stop-color="#79f7e3" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b4fff2"/>
+    </linearGradient>
+    <path id="spark" d="M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12Z" fill="currentColor"/>
+    <g id="pole">
+      <path d="M-38 -260 Q-16 -260 0 -282 Q16 -260 38 -260 M-23 -262 L0 -274 23 -262"
+        stroke="#d9b77e" stroke-width="1.2"/>
+      <path d="M0 -294 L9 -267 0 -253 -9 -267Z" fill="#111623" stroke="#f1d399" stroke-width="1.6"/>
+      <path d="M0 -285 L3 -268 0 -260 -3 -268Z" fill="#ffedbe"/>
+      <circle cy="-267" r="16" fill="url(#sun)" class="shimmer"/>
+    </g>
+    <g id="division" stroke="#e3c591" stroke-width="1.45">
+      <path d="M0 -250 L5 -240 0 -230 -5 -240Z M-22 -245 V-235 M-15 -243 V-237 M15 -243 V-237 M22 -245 V-235"/>
+      <circle cy="-240" r="1.8" fill="#fce6b8" stroke="none"/>
+    </g>
+    <g id="quarter">
+      <use href="#division" transform="rotate(15)"/>
+      <use href="#division" transform="rotate(45)"/>
+      <use href="#division" transform="rotate(75)"/>
+    </g>
+    <g id="facet">
+      <path d="M-82 -200 Q0 -142 82 -200 M-56 -193 L0 -156 56 -193" stroke="#83dace" stroke-opacity=".56" stroke-width="1.3"/>
+      <path d="M-50 -206 L0 -178 50 -206 M0 -217 V-178" stroke="#e9c98d" stroke-width="1.25"/>
+      <path d="M-10 -191 L0 -177 10 -191 0 -185Z" fill="#d0ad72"/>
+      <circle cy="-171" r="2" fill="#b1ffec"/>
+    </g>
+    <g id="jewel">
+      <use href="#facet"/>
+      <circle cy="-214" r="15" fill="#0b1724" stroke="#cfa66d" stroke-width="1.7"/>
+      <circle cy="-214" r="10.5" stroke="#ffe4a7" stroke-width="1.1"/>
+      <circle cy="-214" r="15" fill="url(#light)"/>
+      <path d="M0 -223 L4 -214 0 -205 -4 -214Z" fill="#bbffed"/>
+    </g>
+    <g id="point">
+      <use href="#facet"/>
+      <path d="M0 -229 L9 -215 0 -196 -9 -215Z" fill="#11192a" stroke="#f3d89e" stroke-width="1.7"/>
+      <use href="#spark" y="-214" color="#ffefbf"/>
+    </g>
+    <g id="pair">
+      <use href="#jewel"/>
+      <use href="#point" transform="rotate(45)"/>
+    </g>
+    <g id="stars" color="#ffdf9f">
+      <use href="#spark" transform="translate(115 -248) scale(.65)"/>
+      <use href="#spark" transform="translate(201 -196) scale(.4)"/>
+      <circle cx="78" cy="-258" r="1.6" fill="#fff2cf"/>
+      <circle cx="154" cy="-233" r="1.3" fill="#8ef7e4"/>
+      <circle cx="237" cy="-124" r="2" fill="#eed6a5"/>
+    </g>
+  </defs>
+
+  <circle r="300" fill="url(#aura)"/>
+  <g class="shimmer">
+    <use href="#stars"/>
+    <use href="#stars" transform="rotate(180)"/>
+  </g>
+  <g class="shimmer echo">
+    <use href="#stars" transform="rotate(90)"/>
+    <use href="#stars" transform="rotate(270)"/>
+  </g>
+
+  <!-- Stationary compass and the rotating band of twelve engraved symbols. -->
+  <circle r="263" stroke="url(#gold)" stroke-width="1.4"/>
+  <circle r="258" stroke="#c8a777" stroke-width="4" pathLength="144" stroke-dasharray=".13 .87"/>
+  <circle r="253" stroke="url(#gold)" stroke-width="1.3"/>
+  <use href="#pole"/>
+  <use href="#pole" transform="rotate(90)"/>
+  <use href="#pole" transform="rotate(180)"/>
+  <use href="#pole" transform="rotate(270)"/>
+  <g class="runes">
+    <use href="#quarter"/>
+    <use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(180)"/>
+    <use href="#quarter" transform="rotate(270)"/>
+    <g stroke="#f0d39c" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -250 V-230 M-9 -245 L0 -237 9 -245 M-7 -234 L0 -240 7 -234"/>
+      <path transform="rotate(30)" d="M-7 -231 L0 -249 7 -231 M-9 -240 H9 M0 -236 V-231"/>
+      <path transform="rotate(60)" d="M-8 -232 V-246 L8 -234 V-248 M-4 -231 L4 -249"/>
+      <path transform="rotate(90)" d="M0 -250 L8 -240 0 -230 -8 -240Z M-11 -240 H11"/>
+      <path transform="rotate(120)" d="M-7 -232 L7 -248 H-5 L6 -232 M-8 -241 L0 -236 8 -241"/>
+      <path transform="rotate(150)" d="M0 -230 V-249 L8 -242 0 -236 -8 -242 -4 -246"/>
+      <path transform="rotate(180)" d="M-9 -248 L0 -230 9 -248 M0 -249 V-239 M-6 -235 H6"/>
+      <path transform="rotate(210)" d="M-8 -233 L0 -249 8 -233 M-8 -246 L0 -231 8 -246"/>
+      <path transform="rotate(240)" d="M-9 -250 L0 -240 -9 -230 M9 -250 L0 -240 9 -230 M-9 -240 H9"/>
+      <path transform="rotate(270)" d="M-6 -230 V-249 L7 -241 -6 -235 M7 -249 V-231"/>
+      <path transform="rotate(300)" d="M0 -249 V-230 M-9 -238 L0 -247 9 -238 M-7 -233 L0 -239 7 -233"/>
+      <path transform="rotate(330)" d="M-8 -247 L0 -239 8 -247 V-231 L0 -239 -8 -231Z"/>
+    </g>
+  </g>
+
+  <!-- The interlocking squares and gems counter-rotate within the rune band. -->
+  <circle r="226" stroke="url(#gold)" stroke-width="1.6"/>
+  <circle r="215" stroke="#88e5dc" stroke-opacity=".5" stroke-width="1.3"/>
+  <circle r="204" stroke="#e9c78d" stroke-width="2.8" pathLength="96" stroke-dasharray=".19 .81"/>
+  <g class="seal">
+    <g stroke="url(#gold)" stroke-width="1.9">
+      <path d="M0 -219 L219 0 0 219 -219 0Z"/>
+      <path d="M-155 -155 H155 V155 H-155Z"/>
+    </g>
+    <use href="#pair"/>
+    <use href="#pair" transform="rotate(90)"/>
+    <use href="#pair" transform="rotate(180)"/>
+    <use href="#pair" transform="rotate(270)"/>
+  </g>
+  <circle r="163" stroke="#5ccbbf" stroke-opacity=".6" stroke-width="1.5"/>
+  <circle r="155" stroke="#f9dfad" stroke-width="4" pathLength="120" stroke-dasharray=".17 .83"/>
+  <circle r="148" stroke="url(#gold)" stroke-width="2.3"/>
+  <circle r="144" stroke="#fae2ad" stroke-width="1.3"/>
+
+  <!-- Two independent lights follow the circular tracks. -->
+  <g class="orbit">
+    <g transform="rotate(50)">
+      <path d="M-145 -173.4 A226 226 0 0 1 0 -226" stroke="url(#tail)" stroke-width="2.8"/>
+      <circle cy="-226" r="26" fill="url(#light)"/>
+      <use href="#spark" color="#edfff8" transform="translate(0 -226) scale(1.45)"/>
+    </g>
+    <circle cy="226" r="14" fill="url(#light)"/>
+    <circle cy="226" r="2.8" fill="#e8fff2"/>
+  </g>
+  <g class="ember">
+    <g transform="rotate(-118)">
+      <circle cy="-163" r="23" fill="url(#sun)"/>
+      <use href="#spark" y="-163" color="#fff2c4"/>
+      <circle cy="-163" r="3.5" fill="#fffaf1"/>
+    </g>
+  </g>
+</svg>
