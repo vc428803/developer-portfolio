@@ -19,10 +19,19 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/developer-portfolio/favicon.png" type="image/png" />
     <title>Builder · 開發者作品集</title>
-    <script type="module" crossorigin src="/developer-portfolio/assets/index-Cf9O6KYo.js"></script>
-    <link rel="stylesheet" crossorigin href="/developer-portfolio/assets/index-XdMMhCVo.css">
+    <script type="module" crossorigin src="/developer-portfolio/assets/index-DczUTFxJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/developer-portfolio/assets/index-Wd-Q3USL.css">
   </head>
   <body>
+    <link id="desktop-sky-preload" rel="preload" as="image" href="/developer-portfolio/assets/crane-sky-baFQ8eMA.webp"
+      media="not all" fetchpriority="low" />
+    <script>
+      // Request the desktop sky after the built entry and CSS in the head.
+      if (!new URLSearchParams(location.search).get('research') &&
+          ['', '#top', '#about', '#main'].includes(location.hash)) {
+        document.getElementById('desktop-sky-preload').media = '(width > 760px)'
+      }
+    </script>
     <div id="root"></div>
   </body>
 </html>
